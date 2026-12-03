@@ -1,48 +1,55 @@
 # dpia-privacy-by-design
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![CI](https://github.com/Trysac/sk053-dpia-privacy-by-design/actions/workflows/ci.yml/badge.svg)](https://github.com/Trysac/sk053-dpia-privacy-by-design/actions/workflows/ci.yml)
+Draft a data protection impact assessment (GDPR, Peru Law 29733) from a processing description: purpose, lawful basis, risks, measures, residual risk.
 
-Draft a data protection impact assessment (GDPR, Peru Law 29733) from a processing description: purpose, lawful basis, risks, measures, residual risk
+Not legal advice. Regulation rules last verified on 2026-12-03 (re-check before each delivery). The tool never certifies conformity; a human must review every draft.
 
-## Problem
-
-Describe in two or three sentences the concrete problem this utility solves, who hits it, and what
-they do today without it. Replace this paragraph when the first real feature lands.
+Deterministic Kotlin CLI: no network, no environment reads, it never executes the analysed code.
 
 ## Install
 
-Maven coordinates `io.github.trysac:dpia-privacy-by-design`. Until it is published to Maven Central, build
-it from a release tag through JitPack (`https://jitpack.io`), then
-declare in `build.gradle.kts`:
+Requires JDK 21. Compile with the Gradle launcher, then run the entry point with the Kotlin stdlib on the classpath:
 
-```kotlin
-dependencies {
-    implementation("io.github.trysac:dpia-privacy-by-design:0.1.0")
-}
+```
+java scripts/Gradle.java classes
+alias dpia='java -cp build/classes/kotlin/main:/path/to/kotlin-stdlib.jar io.github.trysac.dpia_privacy_by_design.MainKt'
 ```
 
-Requires Java 21 or newer. No dependencies outside the Kotlin standard library.
+The free skill in `skill/dpia-privacy-by-design/` works without building anything.
 
 ## Usage
 
-```kotlin
-import io.github.trysac.dpia_privacy_by_design.Text
+Commands: `dpia check <processing.yaml>`, `dpia draft <processing.yaml> [--regime gdpr|pe29733|both] [--format json|md]`, `dpia rules`.
 
-// normalize trims surrounding whitespace and lower-cases the text.
-val name = Text.normalize("  Hello World ") // "hello world"
+`processing.yaml`:
 
-// Blank input is rejected explicitly instead of returning an empty string.
-Text.normalize("   ") // throws BlankInputException ("input is blank")
+```
+purpose: Send order confirmation emails
+lawful_basis: contract
+data:
+  - email address
+retention: 12 months
 ```
 
-## Documentation
+```
+$ dpia check processing.yaml
+# DPIA check
 
-- [Architecture](docs/ARCHITECTURE.md) and [decisions](docs/decisions/)
-- [Testing](docs/TESTING.md) and [security](docs/SECURITY.md)
-- [Project record](docs/PROJECT.md) and [stack](docs/STACK.md)
-- [Changelog](CHANGELOG.md) and [contributing guide](CONTRIBUTING.md)
+> Not legal advice. Regulation rules last verified on 2026-12-03.
 
-## License
+DPIA required: no
 
-[MIT](LICENSE) (c) 2026 Miguel Gomez
+## Findings
+
+No findings.
+```
+
+Rules SK053-R01 to SK053-R07 are described in `docs/rules.md`; flags in `docs/usage.md`.
+
+## Exit codes
+
+| Code | Meaning |
+|---|---|
+| 0 | no findings |
+| 1 | findings |
+| 2 | usage error or invalid input |
