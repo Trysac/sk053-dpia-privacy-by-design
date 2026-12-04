@@ -7,6 +7,7 @@ import org.gradle.api.tasks.testing.logging.TestLogEvent
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
+    application
     kotlin("jvm") version "2.4.21"
     id("com.diffplug.spotless") version "8.11.0"
     id("io.gitlab.arturbosch.detekt") version "1.23.8"
@@ -36,6 +37,12 @@ java {
     toolchain {
         languageVersion.set(JavaLanguageVersion.of(21))
     }
+}
+
+// Runnable CLI: `java scripts/Gradle.java installDist` writes build/install/dpia/bin/dpia.
+application {
+    applicationName = "dpia"
+    mainClass.set("io.github.trysac.dpia_privacy_by_design.MainKt")
 }
 
 kotlin {

@@ -8,11 +8,11 @@ Deterministic Kotlin CLI: no network, no environment reads, it never executes th
 
 ## Install
 
-Requires JDK 21. Compile with the Gradle launcher, then run the entry point with the Kotlin stdlib on the classpath:
+Requires JDK 21. Build the launcher with the Gradle wrapper (`build/install/dpia/bin/dpia`, `dpia.bat` on Windows):
 
 ```
-java scripts/Gradle.java classes
-alias dpia='java -cp build/classes/kotlin/main:/path/to/kotlin-stdlib.jar io.github.trysac.dpia_privacy_by_design.MainKt'
+java scripts/Gradle.java installDist
+alias dpia="$PWD/build/install/dpia/bin/dpia"
 ```
 
 The free skill in `skill/dpia-privacy-by-design/` works without building anything.

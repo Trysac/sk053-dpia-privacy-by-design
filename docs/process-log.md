@@ -90,3 +90,10 @@ The `pro/` literals (`pro/dpia-privacy-by-design/`, `templates/report.md`, `pro/
 - Fix rounds: 3
 - Attempts: 1
 - State at writing: ready
+
+## Hand fix
+
+- Cause: the factory-owned `build.gradle.kts` had no `application` plugin or main class, so the CLI could not be launched; the README asked for a hand-built classpath.
+- Fix: added the core `application` plugin (no new dependency, lockfile unchanged), `applicationName = "dpia"` and the main class `MainKt`; README now builds the launcher with `java scripts/Gradle.java installDist` and runs `build/install/dpia/bin/dpia`.
+- Verified in the Kotlin gates image: `dpia check` and `dpia rules` run and exit as documented.
+- Time: about 25 minutes by hand (Claude subscription, no API spend).
