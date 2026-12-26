@@ -17,6 +17,18 @@ alias dpia="$PWD/build/install/dpia/bin/dpia"
 
 The free skill in `skill/dpia-privacy-by-design/` works without building anything.
 
+## Use it in an agent
+
+The skill is the folder `skill/dpia-privacy-by-design/`. Copy it to where your agent looks for skills; for Claude Code:
+
+```sh
+git clone --depth 1 https://github.com/Trysac/sk053-dpia-privacy-by-design.git
+mkdir -p ~/.claude/skills
+cp -r sk053-dpia-privacy-by-design/skill/dpia-privacy-by-design ~/.claude/skills/
+```
+
+Start a new session and ask for the task ("I need a DPIA for this flow.") or call it by name: `/dpia-privacy-by-design`.
+
 ## Usage
 
 Commands: `dpia check <processing.yaml>`, `dpia draft <processing.yaml> [--regime gdpr|pe29733|both] [--format json|md]`, `dpia rules`.
